@@ -39,7 +39,7 @@ export default async function handler(req, res) {
   }
 
   const BITRIX_WEBHOOK = process.env.BITRIX_WEBHOOK;
-
+  const BITRIX_WEBHOOK = process.env.BITRIX_WEBHOOK_LEAD;
   if (!BITRIX_WEBHOOK) {
     console.error("BITRIX_WEBHOOK не задан в переменных окружения Vercel");
     return res.status(500).json({ success: false, message: "Ошибка конфигурации сервера" });
