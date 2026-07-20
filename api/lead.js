@@ -39,7 +39,7 @@ export default async function handler(req, res) {
   }
 
   const BITRIX_WEBHOOK = process.env.BITRIX_WEBHOOK;
-//   const BITRIX_WEBHOOK = process.env.BITRIX_WEBHOOK_LEAD;
+  const BITRIX_WEBHOOK_LEAD = process.env.BITRIX_WEBHOOK_LEAD;
   if (!BITRIX_WEBHOOK) {
     console.error("BITRIX_WEBHOOK не задан в переменных окружения Vercel");
     return res.status(500).json({ success: false, message: "Ошибка конфигурации сервера" });
@@ -66,26 +66,26 @@ export default async function handler(req, res) {
 
     const contactId = contactData.result;
 
-    // 2. Создаём лид, привязанный к контакту
-    // const leadRes = await fetch(BITRIX_WEBHOOK_LEAD + "crm.lead.add.json", {
-    //   method: "POST",
-    //   headers: { "Content-Type": "application/json" },
-    //   body: JSON.stringify({
-    //     fields: {
-    //       TITLE: name+business,
-    //       NAME: name,
-    //       PHONE: [{ VALUE: cleanPhone, VALUE_TYPE: "WORK" }],
-    //       COMMENTS: business ? "Сфера бизнеса: " + business : "",
-    //       CONTACT_ID: contactId,
-    //       SOURCE_ID: "WEB"
-    //     }
-    //   })
-    // });
-    //const leadData = await leadRes.json();
+    //2. Создаём лид, привязанный к контакту
+    const leadRes = await fetch(BITRIX_WEBHOOK_LEAD + "crm.lead.add.json", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fields: {
+          TITLE: name+business,
+          NAME: name,
+          PHONE: [{ VALUE: cleanPhone, VALUE_TYPE: "WORK" }],
+          COMMENTS: business ? "Сфера бизнеса: " + business : "",
+          CONTACT_ID: contactId,
+          SOURCE_ID: "WEB"
+        }
+      })
+    });
+    const leadData = await leadRes.json();
 
-    // if (leadData.error) {
-    //   throw new Error(leadData.error_description || leadData.error);
-    // }
+    if (leadData.error) {
+      throw new Error(leadData.error_description || leadData.error);
+    }
 
     return res.status(200).json({ success: true });
 
