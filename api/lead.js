@@ -67,12 +67,12 @@ export default async function handler(req, res) {
     const contactId = contactData.result;
 
     // 2. Создаём лид, привязанный к контакту
-    const leadRes = await fetch(BITRIX_WEBHOOK + "crm.lead.add.json", {
+    const leadRes = await fetch(BITRIX_WEBHOOK_LEAD + "crm.lead.add.json", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         fields: {
-          TITLE: "Заявка с сайта — " + name,
+          TITLE: name+business,
           NAME: name,
           PHONE: [{ VALUE: cleanPhone, VALUE_TYPE: "WORK" }],
           COMMENTS: business ? "Сфера бизнеса: " + business : "",
